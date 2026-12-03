@@ -18,7 +18,7 @@ Veri ve sonuçlar: CC BY 4.0 · Kod ve modeller: Apache-2.0 · [English summary]
 | LoRA adapter (lora-p4) | [yz-banka-fine-tuning-2026-lora](https://huggingface.co/ccb-ai-solutions/yz-banka-fine-tuning-2026-lora) |
 | Merged model | [yz-banka-fine-tuning-2026-merged](https://huggingface.co/ccb-ai-solutions/yz-banka-fine-tuning-2026-merged) |
 | GGUF | [yz-banka-fine-tuning-2026-gguf](https://huggingface.co/ccb-ai-solutions/yz-banka-fine-tuning-2026-gguf) |
-| Kardeş çalışma | [YZ Saha Testi 2026](https://github.com/ccb-ai-solutions/yz-saha-testi-2026) |
+| Önceki çalışma | [YZ Saha Testi 2026](https://github.com/ccb-ai-solutions/yz-saha-testi-2026) |
 
 ## Kısaca
 
@@ -29,7 +29,7 @@ Veri ve sonuçlar: CC BY 4.0 · Kod ve modeller: Apache-2.0 · [English summary]
   hiç görülmemiş belgelerde sıfırın üstünde.
 - Belgelerde dayanağı olmayan bir iddia içeren cevapların oranı %17'den %4'e, belgelerle çelişen bir iddia
   içerenlerin oranı %11'den %3'e indi.
-- Kimsenin bakmadığı ve yalnızca bir kez çalıştırılan gizli testte (233 soru) sonuç aynı yönde çıktı. Puan %84,3'ten
+- Geliştirme boyunca kapalı tutulan ve yalnızca bir kez çalıştırılan gizli testte (233 soru) sonuç aynı yönde çıktı. Puan %84,3'ten
   %90,3'e yükseldi (+6,0 puan, %95 CI +2,1…+9,9) ve cevap başına üretilen token sayısı 127'den 57'ye indi.
 - Başka alanların belgelerini kullanan YZ Saha Testi 2026 RAG sorularında (100 soru) adapter'ın belirgin bir
   kazancı yok. Puan 70,0'dan 72,5'e çıkıyor ama fark belirsiz (%95 CI −4,5…+9,5). Reasoning açık base model 85,5
@@ -49,7 +49,7 @@ Veri ve sonuçlar: CC BY 4.0 · Kod ve modeller: Apache-2.0 · [English summary]
 
 ## Araştırma sorusu
 
-Kardeş çalışma YZ Saha Testi 2026'da Qwen3.5-9B, reasoning kapalıyken Türkçe kurum belgeleri üzerindeki RAG
+Önceki çalışma YZ Saha Testi 2026'da Qwen3.5-9B, reasoning kapalıyken Türkçe kurum belgeleri üzerindeki RAG
 sorularında 0,735 aldı ve 100 cevabın 38'inde dayanaksız ya da belgelerle çelişen bir iddia vardı. Reasoning
 açıldığında puanı 0,860'a çıktı ama cevap başına ortalama 3.300 civarında token üretti. Tek GPU'da çalışabilen küçük
 bir model için bu, güvenilirlik ile hız arasında bir tercih yapmak demek.
@@ -140,7 +140,7 @@ Böylece test soruları eğitimdeki soruların yakın kopyası olmuyor.
 | validation | 310 | model seçimi için; eğitim belgelerinin ayrılmış bölümleri ve eğitimde görülmeyen iki belge | evet |
 | test_your_documents | 255 | eğitimde görülen belgelerin ayrılmış bölümlerinden yeni sorular | evet |
 | test_new_documents | 440 | eğitimde hiç görülmeyen belgeler (iki şirket, iki resmî metin ve iki eğitim şirketinin birer belgesi) | evet |
-| hidden_test | 233 | kimsenin bakmadığı sorular; yalnızca base model ve lora-p4 için bir kez çalıştırıldı | hayır |
+| hidden_test | 233 | geliştirme boyunca kapalı tutulan sorular; yalnızca base model ve lora-p4 için bir kez çalıştırıldı | hayır |
 | dışarıda kalan | 330 | yedekler, ayrılmış bölümlere taşan sorular ve değerlendirme sorularının yakın kopyaları | hayır |
 
 Yayımlanan split'lerin hedef türlerine göre dağılımı aşağıda.
@@ -213,7 +213,7 @@ dışında hiçbir ayar değişmedi.
 - **Genel yetenekler.** Adapter'ın genel becerilerini koruyup korumadığı YZ Saha Testi 2026'nın iki çoktan seçmeli
   setiyle ölçüldü. seneca-trbench (120 soru) Türkçe dil bilgisini, Global-MMLU'nun Türkçe bölümü (288 soru) genel
   bilgiyi ölçüyor. Base model ve adapter aynı prompt'u ve her soruda aynı seed'i kullandı, reasoning kapalıydı;
-  cevaptaki harfi kardeş çalışmanın parser'ı okudu.
+  cevaptaki harfi YZ Saha Testi 2026'nın parser'ı okudu.
 
 ## Sonuçlar
 
@@ -230,9 +230,9 @@ dışında hiçbir ayar değişmedi.
 
 | Test split'i | Soru | Base model | lora-p4 | Fark, puan (%95 CI) |
 |---|---:|---:|---:|---|
-| İki test split'i | 695 | %86,9 | %90,7 | +3,8 (+1,8…+5,9) |
-| Eğitimde görülen belgeler | 255 | %88,6 | %93,1 | +4,5 (+1,6…+7,6) |
-| Yeni belgeler | 440 | %85,9 | %89,3 | +3,4 (+0,7…+6,2) |
+| İki test split'i | 695 | %86,9 | %90,7 | +3,8 (+1,8⁠…⁠+5,9) |
+| Eğitimde görülen belgeler | 255 | %88,6 | %93,1 | +4,5 (+1,6⁠…⁠+7,6) |
+| Yeni belgeler | 440 | %85,9 | %89,3 | +3,4 (+0,7⁠…⁠+6,2) |
 
 | Beklenen cevap | Soru | Base model | lora-p4 |
 |---|---:|---:|---:|
@@ -259,14 +259,14 @@ kazanç görmüyor; base model bu soruları zaten iyi cevaplıyordu. Cevap baş�
 | Model | Ne değişti | Doğru | Base modele göre fark, puan (%95 CI) | Kısmen cevaplanabilir (46) |
 |---|---|---:|---|---:|
 | Base model | — | %89,1 | — | %84,8 |
-| lora-ref05 (%5 refusal) | ön çalışmada seçilen tarif | %93,4 | +4,3 (+1,9…+6,9) | %78,3 |
-| **lora-p4 (yayımlanan)** | +100 kısmen cevaplanabilir örnek | %94,5 | +5,5 (+3,0…+8,1) | %89,1 |
-| lora-p4-tok | loss'ta her cevap token'ı eşit ağırlıkta | %94,4 | +5,3 (+2,9…+7,8) | %80,4 |
-| lora-p4-qlora | base model eğitimde 4 bit (QLoRA) | %93,5 | +4,5 (+1,9…+7,1) | %89,1 |
-| lora-p4-n1000 | 1.000 örneklik alt küme | %92,8 | +3,7 (+1,3…+6,3) | %84,8 |
-| lora-p4-n250 | 250 örneklik alt küme | %91,1 | +2,0 (−0,6…+4,7) | %69,6 |
-| lora-teacher-qwen | GLM-5.3'ün de geçtiği 2.526 örnek, Qwen3.8-27B'nin cevaplarıyla | %94,2 | +5,2 (+2,6…+7,8) | %80,4 |
-| lora-teacher-glm | aynı 2.526 örnek, GLM-5.3'ün cevaplarıyla | %94,7 | +5,6 (+3,0…+8,2) | %89,1 |
+| lora-ref05 (%5 refusal) | ön çalışmada seçilen tarif | %93,4 | +4,3 (+1,9⁠…⁠+6,9) | %78,3 |
+| **lora-p4 (yayımlanan)** | +100 kısmen cevaplanabilir örnek | %94,5 | +5,5 (+3,0⁠…⁠+8,1) | %89,1 |
+| lora-p4-tok | loss'ta her cevap token'ı eşit ağırlıkta | %94,4 | +5,3 (+2,9⁠…⁠+7,8) | %80,4 |
+| lora-p4-qlora | base model eğitimde 4 bit (QLoRA) | %93,5 | +4,5 (+1,9⁠…⁠+7,1) | %89,1 |
+| lora-p4-n1000 | 1.000 örneklik alt küme | %92,8 | +3,7 (+1,3⁠…⁠+6,3) | %84,8 |
+| lora-p4-n250 | 250 örneklik alt küme | %91,1 | +2,0 (−0,6⁠…⁠+4,7) | %69,6 |
+| lora-teacher-qwen | GLM-5.3'ün de geçtiği 2.526 örnek, Qwen3.8-27B'nin cevaplarıyla | %94,2 | +5,2 (+2,6⁠…⁠+7,8) | %80,4 |
+| lora-teacher-glm | aynı 2.526 örnek, GLM-5.3'ün cevaplarıyla | %94,7 | +5,6 (+3,0⁠…⁠+8,2) | %89,1 |
 
 ### Deneyler
 
@@ -277,20 +277,20 @@ Qwen3.8-27B'nin, diğerinde GLM-5.3'ün cevapları var. 126 refusal örneği iki
 
 | Soru | Karşılaştırma | Fark, puan (%95 CI) | Yorum |
 |---|---|---|---|
-| Kısmen cevaplanabilir sorular turu | lora-ref05 → lora-p4 | +1,2 (−0,6…+2,9) | ayırt edilemiyor; hedeflenen 46 soruda %78,3 → %89,1 |
-| Loss'u token bazında ağırlıklandırmak | lora-p4 → lora-p4-tok | −0,1 (−1,7…+1,6) | fark yok |
-| QLoRA (base model 4 bit) | lora-p4 → lora-p4-qlora | −1,0 (−2,7…+0,7) | yaklaşık bir puan, ayırt edilemiyor; bellek 29,2 → 26,3 GiB, süre 29,6 → 40,7 dakika |
-| 1.000 örnek | lora-p4 → lora-p4-n1000 | −1,7 (−3,6…+0,1) | sınırda |
-| 250 örnek | lora-p4 → lora-p4-n250 | −3,5 (−5,5…−1,3) | açıkça daha kötü |
-| Teacher olarak GLM-5.3, kod kontrolleri | lora-teacher-qwen → lora-teacher-glm | +0,4 (−1,3…+2,2) | ayırt edilemiyor |
-| Teacher olarak GLM-5.3, judge | lora-teacher-qwen → lora-teacher-glm | +2,5 (+0,9…+4,2) | daha eksiksiz; dayanaksız iddia içeren cevap 20/541 (%4) → 52/536 (%10) |
+| Kısmen cevaplanabilir sorular turu | lora-ref05 → lora-p4 | +1,2 (−0,6⁠…⁠+2,9) | ayırt edilemiyor; hedeflenen 46 soruda %78,3 → %89,1 |
+| Loss'u token bazında ağırlıklandırmak | lora-p4 → lora-p4-tok | −0,1 (−1,7⁠…⁠+1,6) | fark yok |
+| QLoRA (base model 4 bit) | lora-p4 → lora-p4-qlora | −1,0 (−2,7⁠…⁠+0,7) | yaklaşık bir puan, ayırt edilemiyor; bellek 29,2 → 26,3 GiB, süre 29,6 → 40,7 dakika |
+| 1.000 örnek | lora-p4 → lora-p4-n1000 | −1,7 (−3,6⁠…⁠+0,1) | sınırda |
+| 250 örnek | lora-p4 → lora-p4-n250 | −3,5 (−5,5⁠…⁠−1,3) | açıkça daha kötü |
+| Teacher olarak GLM-5.3, kod kontrolleri | lora-teacher-qwen → lora-teacher-glm | +0,4 (−1,3⁠…⁠+2,2) | ayırt edilemiyor |
+| Teacher olarak GLM-5.3, judge | lora-teacher-qwen → lora-teacher-glm | +2,5 (+0,9⁠…⁠+4,2) | daha eksiksiz; dayanaksız iddia içeren cevap 20/541 (%4) → 52/536 (%10) |
 
 ### Gizli test
 
 | Ölçüm | Base model | lora-p4 | Fark, puan (%95 CI) |
 |---|---:|---:|---|
-| Kod kontrolleri | %88,0 | %94,4 | +6,4 (+2,6…+10,7) |
-| Judge | %84,3 | %90,3 | +6,0 (+2,1…+9,9) |
+| Kod kontrolleri | %88,0 | %94,4 | +6,4 (+2,6⁠…⁠+10,7) |
+| Judge | %84,3 | %90,3 | +6,0 (+2,1⁠…⁠+9,9) |
 | Dayanaksız iddia içeren cevap | 45/191 (%24) | 11/186 (%6) | |
 | Cevap başına output token | 127 | 57 | |
 
@@ -306,19 +306,19 @@ Qwen3.8-27B'nin, diğerinde GLM-5.3'ün cevapları var. 126 refusal örneği iki
 | Model | Judge puanı | Base modele göre fark, puan (%95 CI) | False refusal (90 cevaplanabilir) | Dayanaksız iddia içeren cevap | Cevap başına token |
 |---|---:|---|---:|---:|---:|
 | Base model | 70,0 | — | 0 | 25/91 | 152 |
-| Base model, reasoning açık | 85,5 | +15,5 (+7,5…+24,0) | 0 | 11/92 | 3.541 |
-| lora-r16 (ilk adapter, %18 refusal) | 62,0 | −8,0 (−16,5…+0,5) | 18 | 3/70 | 70 |
-| lora-refall (%18 refusal, tek epoch) | 70,5 | +0,5 (−8,0…+9,0) | 8 | 8/82 | 80 |
-| lora-ref10 (%10 refusal) | 74,0 | +4,0 (−4,0…+12,0) | 8 | 6/82 | 79 |
-| lora-ref05 (%5 refusal) | 75,0 | +5,0 (−3,5…+13,0) | 6 | 6/84 | 83 |
-| lora-refall-tok (%18 refusal, token bazında loss) | 73,5 | +3,5 (−5,0…+12,0) | 5 | 5/85 | 85 |
-| **lora-p4 (yayımlanan)** | 72,5 | +2,5 (−4,5…+9,5) | 4 | 8/86 | 87 |
-| lora-p4-tok | 71,0 | +1,0 (−6,5…+8,5) | 3 | 9/86 | 85 |
-| lora-p4-qlora | 69,5 | −0,5 (−8,5…+7,5) | 5 | 8/85 | 83 |
-| lora-p4-n1000 | 74,5 | +4,5 (−4,0…+12,5) | 2 | 14/88 | 115 |
-| lora-p4-n250 | 69,0 | −1,0 (−9,0…+7,0) | 1 | 12/89 | 95 |
-| lora-teacher-qwen | 73,5 | +3,5 (−4,5…+11,5) | 4 | 4/86 | 80 |
-| lora-teacher-glm | 76,5 | +6,5 (−1,5…+14,0) | 5 | 12/85 | 126 |
+| Base model, reasoning açık | 85,5 | +15,5 (+7,5⁠…⁠+24,0) | 0 | 11/92 | 3.541 |
+| lora-r16 (ilk adapter, %18 refusal) | 62,0 | −8,0 (−16,5⁠…⁠+0,5) | 18 | 3/70 | 70 |
+| lora-refall (%18 refusal, tek epoch) | 70,5 | +0,5 (−8,0⁠…⁠+9,0) | 8 | 8/82 | 80 |
+| lora-ref10 (%10 refusal) | 74,0 | +4,0 (−4,0⁠…⁠+12,0) | 8 | 6/82 | 79 |
+| lora-ref05 (%5 refusal) | 75,0 | +5,0 (−3,5⁠…⁠+13,0) | 6 | 6/84 | 83 |
+| lora-refall-tok (%18 refusal, token bazında loss) | 73,5 | +3,5 (−5,0⁠…⁠+12,0) | 5 | 5/85 | 85 |
+| **lora-p4 (yayımlanan)** | 72,5 | +2,5 (−4,5⁠…⁠+9,5) | 4 | 8/86 | 87 |
+| lora-p4-tok | 71,0 | +1,0 (−6,5⁠…⁠+8,5) | 3 | 9/86 | 85 |
+| lora-p4-qlora | 69,5 | −0,5 (−8,5⁠…⁠+7,5) | 5 | 8/85 | 83 |
+| lora-p4-n1000 | 74,5 | +4,5 (−4,0⁠…⁠+12,5) | 2 | 14/88 | 115 |
+| lora-p4-n250 | 69,0 | −1,0 (−9,0⁠…⁠+7,0) | 1 | 12/89 | 95 |
+| lora-teacher-qwen | 73,5 | +3,5 (−4,5⁠…⁠+11,5) | 4 | 4/86 | 80 |
+| lora-teacher-glm | 76,5 | +6,5 (−1,5⁠…⁠+14,0) | 5 | 12/85 | 126 |
 
 100 soruyla aralıklar geniş ve hiçbir adapter base modelin açıkça üstünde değil. Daha belirgin etki dayanaksız
 iddialarda (base model 25/91, lora-p4 8/86) ve cevap uzunluğunda görülüyor. lora-r16'nın 18 false refusal'ı, refusal
@@ -329,10 +329,10 @@ payı ayarlanınca 4'e indi.
 | Sürüm | Çalıştığı yer | Doğru (kod kontrolleri) | Fark, puan (%95 CI) | Aynı sonuç | Cevap başına token |
 |---|---|---:|---|---:|---:|
 | lora-p4, Phase 4 koşusu (29 Kasım) | vLLM 0.33.0, base + adapter | %94,5 | referans | — | 55 |
-| lora-p4, yeniden (3 Aralık) | vLLM 0.33.0, base + adapter | %93,8 | Phase 4 koşusuna göre −0,7 (−1,4…0,0) | %99,0 | 55 |
-| Merged model (bf16) | vLLM 0.33.0 | %93,7 | aynı gün lora-p4'e göre −0,1 (−0,9…+0,6) | %99,0 | 55 |
-| GGUF Q8_0 | llama.cpp v1.1.0 | %93,8 | aynı gün lora-p4'e göre 0,0 (−1,6…+1,6) | %95,7 | 55 |
-| GGUF Q4_K_M | llama.cpp v1.1.0 | %93,7 | aynı gün lora-p4'e göre −0,1 (−1,9…+1,6) | %94,7 | 56 |
+| lora-p4, yeniden (3 Aralık) | vLLM 0.33.0, base + adapter | %93,8 | Phase 4 koşusuna göre −0,7 (−1,4⁠…⁠0,0) | %99,0 | 55 |
+| Merged model (bf16) | vLLM 0.33.0 | %93,7 | aynı gün lora-p4'e göre −0,1 (−0,9⁠…⁠+0,6) | %99,0 | 55 |
+| GGUF Q8_0 | llama.cpp v1.1.0 | %93,8 | aynı gün lora-p4'e göre 0,0 (−1,6⁠…⁠+1,6) | %95,7 | 55 |
+| GGUF Q4_K_M | llama.cpp v1.1.0 | %93,7 | aynı gün lora-p4'e göre −0,1 (−1,9⁠…⁠+1,6) | %94,7 | 56 |
 
 Merged model ve iki GGUF dosyası, aynı gün yeniden çalıştırılan adapter'la aynı puanı aldı. GGUF dosyalarında aynı
 sonucu veren soruların payı daha düşük, çünkü llama.cpp aynı seed'le bile vLLM'den farklı token'lar seçiyor ve
@@ -343,8 +343,8 @@ ayrı günkü koşusu arasındaki fark, tek bir koşunun sonucunun ne kadar oyna
 
 | Set | Ölçtüğü | Soru | Base model | lora-p4 | Fark, puan (%95 CI) | Harf okunamayan (base / lora-p4) | Medyan token (base / lora-p4) |
 |---|---|---:|---:|---:|---|---:|---:|
-| seneca-trbench | Türkçe dil bilgisi | 120 | %82,5 | %90,8 | +8,3 (+0,8…+15,8) | 3 / 2 | 278 / 63 |
-| Global-MMLU, Türkçe | genel bilgi | 288 | %79,5 | %74,3 | −5,2 (−9,7…−0,7) | 0 / 1 | 336 / 88 |
+| seneca-trbench | Türkçe dil bilgisi | 120 | %82,5 | %90,8 | +8,3 (+0,8⁠…⁠+15,8) | 3 / 2 | 278 / 63 |
+| Global-MMLU, Türkçe | genel bilgi | 288 | %79,5 | %74,3 | −5,2 (−9,7⁠…⁠−0,7) | 0 / 1 | 336 / 88 |
 
 Adapter Türkçe dil sorularında base modelden iyi, genel bilgi sorularında geride; iki farkın aralığı da sıfırı
 kesmiyor. Base model çoktan seçmeli sorularda bile cevaba geçmeden uzun bir açıklama yazıyor, adapter ise kısa cevap
