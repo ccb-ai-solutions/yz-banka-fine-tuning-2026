@@ -1,0 +1,3 @@
+# Keep every file byte for byte as published, on every system: the SHA256SUMS files in data/ and results/
+# only match unconverted line endings.
+* -text

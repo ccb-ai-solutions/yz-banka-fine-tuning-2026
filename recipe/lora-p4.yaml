@@ -1,0 +1,41 @@
+# The training settings of lora-p4, as recorded in its training report (29 Nov 2026).
+# Any LoRA trainer can follow them; the study's own trainer is part of the private generation pipeline.
+
+base_model: Qwen/Qwen3.5-9B            # https://huggingface.co/Qwen/Qwen3.5-9B, Apache-2.0
+precision: bf16                         # the base stays in 16 bits (lora-p4-qlora used 4-bit NF4 instead)
+
+lora:
+  r: 16
+  alpha: 32                             # scale alpha / r = 2
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  # In Qwen3.5-9B these names match the MLP (gate, up, down) of all 32 layers and the attention (q, k, v, o)
+  # of its 8 full-attention layers; the 24 linear-attention layers have other module names and are not adapted.
+  trainable_parameters: 29097984        # about 0.3% of the model; the adapter file is 116 MB (fp32)
+
+data:
+  file: data/train.jsonl
+  rows: in_lora_p4 == true              # 2,784 examples: 2,645 answer and partial-answer examples + 139 refusals (5%)
+  input: messages                       # system prompt + "Belgeler:" with the 8 passages [K1]..[K8] + "Soru: ..."
+  target: answer
+  chat_template: the base model's, with enable_thinking=False (the prompt ends with an empty think block)
+  max_length: 4096                      # tokens, prompt + answer; no example was cut (mean 2,579, max 3,963)
+
+loss:
+  on: answer tokens only                # the prompt is masked
+  weighting: per example                # each example's mean token loss, then the mean over the examples
+                                        # (lora-p4-tok weighted every answer token the same instead)
+
+optimiser:
+  learning_rate: 2.0e-4
+  schedule: linear warmup over the first 3% of steps, then cosine decay to 10% of the peak
+  examples_per_step: 8                  # micro-batch 1, gradient accumulation 8
+  epochs: 1                             # 348 steps
+  seed: 20261126
+
+validation:
+  file: data/validation.jsonl           # 310 examples, loss on answer tokens: 0.620 before training, 0.356 after
+
+hardware: 1x NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB), AWS g7e.2xlarge; 29.6 minutes, peak 29.2 GiB
+software: {python: "3.12", torch: "2.14.0+cu130", transformers: "5.20.2", peft: "0.21.2",
+           flash-linear-attention: "0.6.0"}

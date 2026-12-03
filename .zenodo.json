@@ -1,0 +1,45 @@
+{
+  "title": "Türkçe banka belgelerinde RAG için LoRA fine-tuning — YZ Banka Fine-Tuning 2026",
+  "upload_type": "dataset",
+  "description": "<p>A study of whether a small open model, without reasoning, can be taught with LoRA to answer Turkish banking and corporate questions only from the passages it is given, cite them, and say so when the answer is not there. Qwen3.5-9B was fine-tuned on 2,784 synthetic retrieval-augmented examples built from fictional company documents and Turkish banking law. The release holds the dataset (train, validation and two test splits), the LoRA adapter with merged and GGUF versions, the training settings and every per-question result. On the two test splits a blind LLM judge scores the adapter 90.7% against the base model's 86.9% (+3.8 points, 95% CI +1.8 to +5.9); on a hidden test run once, 90.3% against 84.3% (+6.0, 95% CI +2.1 to +9.9). The merged and GGUF builds score the same as the adapter run on the same day. General skills are mixed: +8.3 points on a Turkish-language multiple-choice set and -5.2 on Global-MMLU Turkish.</p><p>The main text of the README is in Turkish, with an English summary at the end. Every table can be rebuilt from results/ with analysis/recompute.py, without any API call.</p>",
+  "creators": [
+    {
+      "name": "Saraç, Burçin",
+      "affiliation": "CCB AI Solutions",
+      "orcid": "0000-0003-3551-9171"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "language": "tur",
+  "keywords": [
+    "Turkish",
+    "RAG",
+    "banking",
+    "fine-tuning",
+    "LoRA",
+    "grounded generation",
+    "refusal",
+    "synthetic data",
+    "Qwen3.5-9B"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ccb-ai-solutions/yz-saha-testi-2026",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/ccb-ai-solutions/yz-banka-fine-tuning-2026",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/ccb-ai-solutions/yz-banka-fine-tuning-2026-lora",
+      "relation": "isSupplementedBy",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Licences: data and results CC BY 4.0; code (analysis/) Apache-2.0; the model weights on Hugging Face Apache-2.0. Upstream material keeps its own licences (NOTICE)."
+}

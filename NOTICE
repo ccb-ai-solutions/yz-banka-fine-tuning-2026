@@ -1,0 +1,87 @@
+YZ Banka Fine-Tuning 2026 (yz-banka-fine-tuning-2026)
+Copyright 2026 CCB Yapay Zeka Yazılım ve Teknoloji Danışmanlığı Ltd. Şti. (CCB AI Solutions, https://ccb-ai.com)
+
+The code in this repository (analysis/) is licensed under the Apache License, Version 2.0 (LICENSE).
+The dataset and the published results are licensed under CC BY 4.0 (DATA_LICENSE.md).
+The model weights on Hugging Face (yz-banka-fine-tuning-2026-lora, -merged and -gguf) are licensed under Apache-2.0.
+
+Models used in this study
+-------------------------
+Qwen3.5-9B, Qwen Team, Alibaba Cloud (https://huggingface.co/Qwen/Qwen3.5-9B), Apache-2.0.
+  The base model of the published adapter; the merged and GGUF models are derived from it.
+Qwen3.8-27B, Qwen Team, Alibaba Cloud (https://huggingface.co/Qwen/Qwen3.8-27B), Apache-2.0.
+  Wrote the questions, their key facts and the target answers, with reasoning on (served by OVHcloud AI Endpoints).
+Gemma 4 31B, Google (https://huggingface.co/google/gemma-4-31B-it), Apache-2.0.
+  Answered every example a second time; an example was kept only when both answers passed the checks (served by
+  EVREN).
+DeepSeek-V4.1-Flash, DeepSeek (https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash), MIT.
+  Wrote 67 of the 68 fictional company documents (served by EVREN).
+Qwen3.5-397B-A17B, Qwen Team, Alibaba Cloud (https://huggingface.co/Qwen/Qwen3.5-397B-A17B), Apache-2.0.
+  Wrote one fictional company document (served by OVHcloud AI Endpoints).
+Qwen3-Embedding-8B, Qwen Team, Alibaba Cloud (https://huggingface.co/Qwen/Qwen3-Embedding-8B), Apache-2.0.
+  Picked the look-alike passages, together with BM25 (served by EVREN).
+Claude Opus 5.5, Anthropic (https://www.anthropic.com).
+  The judge. Its verdicts are in results/judge.jsonl and results/trbench.jsonl. It wrote and selected no training
+  data.
+GLM-5.3, Z.ai (https://huggingface.co/zai-org/GLM-5.3).
+  Used only for the teacher comparison. Its answers and the adapter trained on them are not published; the
+  comparison's scores are (results/checks.jsonl and results/judge.jsonl, model lora-teacher-glm, scores only).
+
+Material from YZ Saha Testi 2026
+--------------------------------
+YZ Saha Testi 2026 (https://github.com/ccb-ai-solutions/yz-saha-testi-2026), code Apache-2.0, data CC BY 4.0:
+  the RAG system prompt (messages[0] of every example in data/*.jsonl), the passage chunker, the judge prompt
+  (prompts/tr/judge_rag.md) and the 100 RAG questions scored in results/trbench.jsonl. Those questions are not
+  redistributed here; results/trbench.jsonl refers to them by id.
+  The cleaned seneca-trbench multiple-choice subset (120 questions) and the ids of the 288 Global-MMLU Turkish
+  questions, used for the general-skills check (results/general.jsonl refers to the questions by id; the model
+  answers there may quote them):
+    seneca-trbench, by Alican Kiraz and contributors (https://github.com/alicankiraz1/seneca-trbench), MIT License,
+      Copyright (c) 2025 Seneca-TRBench Contributors; cleaned in YZ Saha Testi 2026 (scripts/build_seneca.py).
+    Global-MMLU, Singh et al., 2024, Cohere Labs (https://huggingface.co/datasets/CohereLabs/Global-MMLU),
+      Apache License 2.0; file tr/test-00000-of-00001.parquet at revision 0e619dbeb34206cd48705a1a0ea7fb21cae09993.
+
+Tools for the merged and GGUF builds
+------------------------------------
+llama.cpp v1.1.0 (https://github.com/ggml-org/llama.cpp), MIT: converted the merged model to GGUF, quantized it and
+  served the GGUF files for their check. vLLM 0.33.0 (https://github.com/vllm-project/vllm), Apache-2.0: served the
+  base model, the adapter and the merged model.
+
+Turkish law texts
+-----------------
+Selected articles of eight official texts, taken from the consolidated texts at https://www.mevzuat.gov.tr on
+2026-11-07. Official texts are outside copyright protection under Article 31 of Law No. 5846 (FSEK).
+  5411 sayılı Bankacılık Kanunu (seçilmiş maddeler) (training)
+    https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5411.pdf
+    data/documents/official/kanun_5411_bankacilik.md
+  5464 sayılı Banka Kartları ve Kredi Kartları Kanunu (seçilmiş maddeler) (new-documents test)
+    https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5464.pdf
+    data/documents/official/kanun_5464_kartlar.md
+  5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun (seçilmiş maddeler) (training)
+    https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5549.pdf
+    data/documents/official/kanun_5549_aklama.md
+  6502 sayılı Tüketicinin Korunması Hakkında Kanun (tüketici kredisi ve finansal hizmet hükümleri) (training)
+    https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6502.pdf
+    data/documents/official/kanun_6502_tuketici.md
+  Bankaların Bilgi Sistemleri ve Elektronik Bankacılık Hizmetleri Hakkında Yönetmelik (seçilmiş maddeler) (training)
+    https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=34360&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5
+    data/documents/official/yonetmelik_bddk_bilgi_sistemleri.md
+  Bankaların Kredi İşlemlerine İlişkin Yönetmelik (seçilmiş maddeler) (training)
+    https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.40520.pdf
+    data/documents/official/yonetmelik_bddk_kredi_islemleri.md
+  Ödeme Hizmetleri ve Elektronik Para İhracı ile Ödeme Hizmeti Sağlayıcıları Hakkında Yönetmelik (seçilmiş maddeler) (new-documents test)
+    https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.39080.pdf
+    data/documents/official/yonetmelik_tcmb_odeme_hizmetleri.md
+  Suç Gelirlerinin Aklanmasının ve Terörün Finansmanının Önlenmesine Dair Tedbirler Hakkında Yönetmelik (seçilmiş maddeler) (training)
+    https://www.mevzuat.gov.tr/MevzuatMetin/21.5.200713012.pdf
+    data/documents/official/yonetmelik_masak_tedbirler.md
+
+Fictional companies
+-------------------
+The six companies and their documents are fictional. Their names were checked against real firms; any resemblance
+to a real institution, product or person is unintended. Figures set by law are not stated in the company documents.
+
+Model outputs
+-------------
+The answers and verdicts in results/ were produced by the models named in each record, through the providers named
+above, under those providers' terms.

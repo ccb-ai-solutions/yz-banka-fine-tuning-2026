@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this study, its dataset, its model or its results, please cite it as below."
+type: dataset
+title: "Türkçe banka belgelerinde RAG için LoRA fine-tuning — YZ Banka Fine-Tuning 2026"
+abstract: >-
+  A study of whether a small open model, without reasoning, can be taught with LoRA to answer Turkish banking and
+  corporate questions only from the passages it is given, cite them, and say so when the answer is not there.
+  Qwen3.5-9B was fine-tuned on 2,784 synthetic retrieval-augmented examples built from fictional company documents
+  and Turkish banking law. The release holds the dataset (train, validation and two test splits), the LoRA adapter
+  with merged and GGUF versions, the training settings and every per-question result. On the two test splits a
+  blind LLM judge scores the adapter 90.7% against the base model's 86.9% (+3.8 points, 95% CI +1.8 to +5.9); on a
+  hidden test run once, 90.3% against 84.3% (+6.0, 95% CI +2.1 to +9.9). The merged and GGUF builds score the same
+  as the adapter run on the same day. General skills are mixed: +8.3 points on a Turkish-language multiple-choice
+  set and −5.2 on Global-MMLU Turkish.
+authors:
+  - family-names: "Saraç"
+    given-names: "Burçin"
+    affiliation: "CCB AI Solutions"
+    orcid: "https://orcid.org/0000-0003-3551-9171"
+version: "1.0.0"
+date-released: "2026-12-03"
+license: CC-BY-4.0
+repository-code: "https://github.com/ccb-ai-solutions/yz-banka-fine-tuning-2026"
+url: "https://github.com/ccb-ai-solutions/yz-banka-fine-tuning-2026"
+keywords:
+  - Turkish
+  - RAG
+  - banking
+  - fine-tuning
+  - LoRA
+  - grounded generation
+  - refusal
+  - synthetic data
+  - Qwen3.5-9B
+references:
+  - type: software
+    title: "Kurumlarda yerel yapay zekâ — YZ Saha Testi 2026"
+    authors:
+      - family-names: "Saraç"
+        given-names: "Burçin"
+        affiliation: "CCB AI Solutions"
+        orcid: "https://orcid.org/0000-0003-3551-9171"
+    url: "https://github.com/ccb-ai-solutions/yz-saha-testi-2026"
+    repository-code: "https://github.com/ccb-ai-solutions/yz-saha-testi-2026"
