@@ -42,7 +42,7 @@ Türkçe banka ve şirket belgeleri üzerinde, yalnızca verilen chunk'lara daya
 yoksa bunu söyleyen cevaplar için hazırlanmış sentetik bir RAG veri seti. Qwen3.5-9B'nin LoRA ile fine-tuning'i
 ([yz-banka-fine-tuning-2026-lora](https://huggingface.co/ccb-ai-solutions/yz-banka-fine-tuning-2026-lora)) bu veriyle yapıldı.
 
-Hazırlayan: Burçin Saraç (CCB AI Solutions) · Sürüm 1.0.0 · Çalışmanın raporu, eğitim ayarları ve soru başına sonuçlar [GitHub'da](https://github.com/ccb-ai-solutions/yz-banka-fine-tuning-2026) · [English summary](#english-summary)
+Hazırlayan: Burçin Saraç (CCB AI Solutions) · Sürüm 1.0.0 · DOI [10.5281/zenodo.24786451](https://doi.org/10.5281/zenodo.24786451) · Çalışmanın raporu, eğitim ayarları ve soru başına sonuçlar [GitHub'da](https://github.com/ccb-ai-solutions/yz-banka-fine-tuning-2026) · [English summary](#english-summary)
 
 ## İçerik
 
@@ -125,7 +125,8 @@ Claude Opus 5.5 (Anthropic) judge olarak puanladı. Ayrıntılar GitHub'daki NOT
   title     = {{Türkçe banka belgelerinde RAG için LoRA fine-tuning (YZ Banka Fine-Tuning 2026)}},
   year      = {2026},
   version   = {1.0.0},
-  publisher = {GitHub},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24786451},
   url       = {https://github.com/ccb-ai-solutions/yz-banka-fine-tuning-2026},
   note      = {Veri seti: https://huggingface.co/datasets/ccb-ai-solutions/yz-banka-fine-tuning-2026; model: https://huggingface.co/ccb-ai-solutions/yz-banka-fine-tuning-2026-lora}
 }

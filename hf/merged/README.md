@@ -22,7 +22,7 @@ lora-p4 adapter'ının Qwen3.5-9B ağırlıklarına merge edilmiş hâli (bf16).
 biçiminde gösterir ve cevap belgelerde yoksa "Belgelerde bu soruya yanıt verecek bilgi bulunmuyor." der. Reasoning
 kapalı çalışır. Çalışmanın ana model kartı [yz-banka-fine-tuning-2026-lora](https://huggingface.co/ccb-ai-solutions/yz-banka-fine-tuning-2026-lora).
 
-Hazırlayan: Burçin Saraç (CCB AI Solutions) · Sürüm 1.0.0 · Çalışmanın raporu, eğitim ayarları ve soru başına sonuçlar [GitHub'da](https://github.com/ccb-ai-solutions/yz-banka-fine-tuning-2026) · [English summary](#english-summary)
+Hazırlayan: Burçin Saraç (CCB AI Solutions) · Sürüm 1.0.0 · DOI [10.5281/zenodo.24786451](https://doi.org/10.5281/zenodo.24786451) · Çalışmanın raporu, eğitim ayarları ve soru başına sonuçlar [GitHub'da](https://github.com/ccb-ai-solutions/yz-banka-fine-tuning-2026) · [English summary](#english-summary)
 
 ## Sonuçlar
 
@@ -167,7 +167,8 @@ lisanslı. Eğitim verisi CC BY 4.0; verinin üretiminde kullanılan modeller ve
   title     = {{Türkçe banka belgelerinde RAG için LoRA fine-tuning (YZ Banka Fine-Tuning 2026)}},
   year      = {2026},
   version   = {1.0.0},
-  publisher = {GitHub},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24786451},
   url       = {https://github.com/ccb-ai-solutions/yz-banka-fine-tuning-2026},
   note      = {Veri seti: https://huggingface.co/datasets/ccb-ai-solutions/yz-banka-fine-tuning-2026; model: https://huggingface.co/ccb-ai-solutions/yz-banka-fine-tuning-2026-lora}
 }
